@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Escaping Solution Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 1400px; margin: 0 auto; }
+        .error { color: red; background: #fee; padding: 10px; margin: 10px 0; border: 1px solid #fcc; }
+        .success { color: green; background: #efe; padding: 10px; margin: 10px 0; border: 1px solid #cfc; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; }
+        .mermaid { border: 2px solid #333; margin: 15px 0; }
+        h1 { color: #2c3e50; }
+        h2 { color: #27ae60; }
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .before { border: 2px solid #e74c3c; }
+        .after { border: 2px solid #27ae60; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Testing Escaping Solution</h1>
+    
+    <div class="comparison">
+        <div>
+            <h2>❌ BEFORE (Broken)</h2>
+            <div class="test-section before">
+                <h3>Unescaped Version</h3>
+                <div class="mermaid">
+graph TB
+    A["HTTP Service<br/>https://example.com/api<br/>**Status**: Active"]
+    B["Email: user@domain.com<br/>- GET /users<br/>- POST /data"]
+    C["Config: wp-config.php<br/># Documentation<br/>~~Old version~~"]
+    A --> B --> C
+                </div>
+                <div id="before-result"></div>
+            </div>
+        </div>
+        
+        <div>
+            <h2>✅ AFTER (Fixed)</h2>
+            <div class="test-section after">
+                <h3>Properly Escaped Version</h3>
+                <div class="mermaid">
+graph TB
+    A["HTTP Service<br/>https\://example\.com/api<br/>\*\*Status\*\*\: Active"]
+    B["Email\: user\@domain\.com<br/>\- GET \/users<br/>\- POST \/data"]
+    C["Config\: wp-config\.php<br/>\# Documentation<br/>\~\~Old version\~\~"]
+    A --> B --> C
+                </div>
+                <div id="after-result"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="comparison-result"></div>
+    
+    <script>
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: { htmlLabels: true }
+        });
+
+        async function runTest() {
+            document.getElementById('comparison-result').innerHTML = '<div style="background: #e3f2fd; padding: 10px;">🔄 Testing both versions...</div>';
+            
+            let beforePassed = false;
+            let afterPassed = false;
+            
+            // Test unescaped version
+            try {
+                const beforeElements = document.querySelectorAll('.before .mermaid');
+                await mermaid.run({ nodes: beforeElements });
+                document.getElementById('before-result').innerHTML = '<div class="success">✅ Unexpectedly rendered (shouldn\'t happen)</div>';
+                beforePassed = true;
+            } catch (err) {
+                document.getElementById('before-result').innerHTML = `<div class="error">❌ FAILED (Expected): ${err.message.substring(0, 150)}...</div>`;
+                beforePassed = false;
+            }
+            
+            // Small delay
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            // Test escaped version
+            try {
+                const afterElements = document.querySelectorAll('.after .mermaid');
+                await mermaid.run({ nodes: afterElements });
+                document.getElementById('after-result').innerHTML = '<div class="success">✅ SUCCESS: Properly rendered with escaping!</div>';
+                afterPassed = true;
+            } catch (err) {
+                document.getElementById('after-result').innerHTML = `<div class="error">❌ STILL FAILED: ${err.message.substring(0, 150)}...</div>`;
+                afterPassed = false;
+            }
+            
+            // Show final result
+            if (!beforePassed && afterPassed) {
+                document.getElementById('comparison-result').innerHTML = `
+                    <div style="background: #d4edda; padding: 15px; margin: 20px 0; border: 1px solid #c3e6cb;">
+                        <h3>🎉 ESCAPING SOLUTION WORKS!</h3>
+                        <p>✅ Unescaped version failed as expected</p>
+                        <p>✅ Escaped version rendered successfully</p>
+                        <p><strong>Solution confirmed: Proper escaping fixes markdown conflicts!</strong></p>
+                    </div>
+                `;
+            } else if (beforePassed && afterPassed) {
+                document.getElementById('comparison-result').innerHTML = `
+                    <div style="background: #fff3cd; padding: 15px; margin: 20px 0; border: 1px solid #ffeaa7;">
+                        <h3>⚠️ BOTH RENDERED</h3>
+                        <p>Both versions rendered, but check for "Unsupported markdown" errors in the output</p>
+                    </div>
+                `;
+            } else if (!beforePassed && !afterPassed) {
+                document.getElementById('comparison-result').innerHTML = `
+                    <div style="background: #f8d7da; padding: 15px; margin: 20px 0; border: 1px solid #f5c6cb;">
+                        <h3>❌ ESCAPING NEEDS MORE WORK</h3>
+                        <p>Both versions failed - escaping rules need refinement</p>
+                    </div>
+                `;
+            } else {
+                document.getElementById('comparison-result').innerHTML = `
+                    <div style="background: #f8d7da; padding: 15px; margin: 20px 0; border: 1px solid #f5c6cb;">
+                        <h3>🤔 UNEXPECTED RESULT</h3>
+                        <p>Unescaped passed but escaped failed - this shouldn't happen</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Start test after page loads
+        setTimeout(runTest, 1000);
+    </script>
+</body>
+</html>

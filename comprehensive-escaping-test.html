@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comprehensive Mermaid Escaping Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 1600px; margin: 0 auto; }
+        .error { color: red; background: #fee; padding: 10px; margin: 10px 0; border: 1px solid #fcc; }
+        .success { color: green; background: #efe; padding: 10px; margin: 10px 0; border: 1px solid #cfc; }
+        .test-section { margin: 30px 0; padding: 20px; border: 1px solid #ddd; }
+        .mermaid { border: 2px solid #333; margin: 15px 0; min-height: 100px; }
+        h1 { color: #2c3e50; }
+        h2 { color: #e74c3c; }
+        h3 { color: #27ae60; }
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .before { border: 2px solid #e74c3c; }
+        .after { border: 2px solid #27ae60; }
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(600px, 1fr)); gap: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Comprehensive Mermaid Escaping Validation</h1>
+    <p><strong>Testing ALL escaping rules from Claude.md guidelines</strong></p>
+    
+    <div id="summary" style="background: #e3f2fd; padding: 15px; margin: 20px 0;"></div>
+    
+    <div class="test-grid">
+        <!-- Test 1: URLs and Links -->
+        <div class="test-section">
+            <h2>Test 1: URLs and Links</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Unescaped (Should Fail)</h3>
+                    <div class="mermaid" id="test1-before">
+graph TB
+    A["URLs:<br/>https://example.com<br/>user@domain.com<br/>http://localhost:3000"]
+    </div>
+                    <div id="test1-before-result"></div>
+                </div>
+                <div class="after">
+                    <h3>✅ Properly Escaped</h3>
+                    <div class="mermaid" id="test1-after">
+graph TB
+    A["URLs:<br/>https\\://example\\.com<br/>user\\@domain\\.com<br/>http\\://localhost\\:3000"]
+    </div>
+                    <div id="test1-after-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 2: Markdown Formatting -->
+        <div class="test-section">
+            <h2>Test 2: Markdown Formatting</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Unescaped (Should Fail)</h3>
+                    <div class="mermaid" id="test2-before">
+graph TB
+    B["Formatting:<br/>**Bold text**<br/>*Italic text*<br/>~~Strikethrough~~<br/>_Underline_"]
+    </div>
+                    <div id="test2-before-result"></div>
+                </div>
+                <div class="after">
+                    <h3>✅ Properly Escaped</h3>
+                    <div class="mermaid" id="test2-after">
+graph TB
+    B["Formatting:<br/>\\*\\*Bold text\\*\\*<br/>\\*Italic text\\*<br/>\\~\\~Strikethrough\\~\\~<br/>\\_Underline\\_"]
+    </div>
+                    <div id="test2-after-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 3: Lists and Bullets -->
+        <div class="test-section">
+            <h2>Test 3: Lists and Bullets</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Unescaped (Should Fail)</h3>
+                    <div class="mermaid" id="test3-before">
+graph TB
+    C["Lists:<br/>- First item<br/>* Second item<br/>+ Third item<br/>1. Numbered"]
+    </div>
+                    <div id="test3-before-result"></div>
+                </div>
+                <div class="after">
+                    <h3>✅ Properly Escaped</h3>
+                    <div class="mermaid" id="test3-after">
+graph TB
+    C["Lists:<br/>\\- First item<br/>\\* Second item<br/>\\+ Third item<br/>1\\. Numbered"]
+    </div>
+                    <div id="test3-after-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 4: Headers and Code -->
+        <div class="test-section">
+            <h2>Test 4: Headers and Code</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Unescaped (Should Fail)</h3>
+                    <div class="mermaid" id="test4-before">
+graph TB
+    D["Headers:<br/># Header<br/>## Sub Header<br/>`code snippet`"]
+    </div>
+                    <div id="test4-before-result"></div>
+                </div>
+                <div class="after">
+                    <h3>✅ Properly Escaped</h3>
+                    <div class="mermaid" id="test4-after">
+graph TB
+    D["Headers:<br/>\\# Header<br/>\\#\\# Sub Header<br/>\\`code snippet\\`"]
+    </div>
+                    <div id="test4-after-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 5: Links and References -->
+        <div class="test-section">
+            <h2>Test 5: Links and References</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Unescaped (Should Fail)</h3>
+                    <div class="mermaid" id="test5-before">
+graph TB
+    E["Links:<br/>[Click here](https://example.com)<br/><https://auto.link.com>"]
+    </div>
+                    <div id="test5-before-result"></div>
+                </div>
+                <div class="after">
+                    <h3>✅ Properly Escaped</h3>
+                    <div class="mermaid" id="test5-after">
+graph TB
+    E["Links:<br/>\\[Click here\\]\\(https\\://example\\.com\\)<br/>\\<https\\://auto\\.link\\.com\\>"]
+    </div>
+                    <div id="test5-after-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 6: File Paths -->
+        <div class="test-section">
+            <h2>Test 6: File Paths</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Unescaped (Should Fail)</h3>
+                    <div class="mermaid" id="test6-before">
+graph TB
+    F["Paths:<br/>/var/www/html<br/>C:\\Program Files\\<br/>wp-config.php"]
+    </div>
+                    <div id="test6-before-result"></div>
+                </div>
+                <div class="after">
+                    <h3>✅ Properly Escaped</h3>
+                    <div class="mermaid" id="test6-after">
+graph TB
+    F["Paths:<br/>\\/var\\/www\\/html<br/>C\\:\\\\Program Files\\\\<br/>wp-config\\.php"]
+    </div>
+                    <div id="test6-after-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 7: Special Characters -->
+        <div class="test-section">
+            <h2>Test 7: Special Characters</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Unescaped (Should Fail)</h3>
+                    <div class="mermaid" id="test7-before">
+graph TB
+    G["Special:<br/>Price: $29.99<br/>Progress: 85%<br/>Math: 2 + 2 = 4"]
+    </div>
+                    <div id="test7-before-result"></div>
+                </div>
+                <div class="after">
+                    <h3>✅ Properly Escaped</h3>
+                    <div class="mermaid" id="test7-after">
+graph TB
+    G["Special:<br/>Price\\: \\$29\\.99<br/>Progress\\: 85\\%<br/>Math\\: 2 \\+ 2 = 4"]
+    </div>
+                    <div id="test7-after-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 8: Tables and HTML -->
+        <div class="test-section">
+            <h2>Test 8: Tables and HTML</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Unescaped (Should Fail)</h3>
+                    <div class="mermaid" id="test8-before">
+graph TB
+    H["Tables:<br/>Name | Age<br/><div>content</div><br/>> Blockquote"]
+    </div>
+                    <div id="test8-before-result"></div>
+                </div>
+                <div class="after">
+                    <h3>✅ Properly Escaped</h3>
+                    <div class="mermaid" id="test8-after">
+graph TB
+    H["Tables:<br/>Name \\| Age<br/>\\<div\\>content\\</div\\><br/>\\> Blockquote"]
+                    </div>
+                    <div id="test8-after-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test 9: Complex Combined -->
+        <div class="test-section">
+            <h2>Test 9: Complex Combined</h2>
+            <div class="comparison">
+                <div class="before">
+                    <h3>❌ Unescaped (Should Fail)</h3>
+                    <div class="mermaid" id="test9-before">
+graph TB
+    I["Complex:<br/>**Email**: admin@site.com<br/>- URL: https://api.example.com/v1<br/># Config: wp-config.php<br/>`SELECT * FROM users WHERE id = 1;`<br/>Price: $29.99 (25% off!)<br/>[Documentation](http://docs.example.com)"]
+    </div>
+                    <div id="test9-before-result"></div>
+                </div>
+                <div class="after">
+                    <h3>✅ Properly Escaped</h3>
+                    <div class="mermaid" id="test9-after">
+graph TB
+    I["Complex:<br/>\\*\\*Email\\*\\*\\: admin\\@site\\.com<br/>\\- URL\\: https\\://api\\.example\\.com\\/v1<br/>\\# Config\\: wp-config\\.php<br/>\\`SELECT \\* FROM users WHERE id = 1\\;\\`<br/>Price\\: \\$29\\.99 \\(25\\% off\\!\\)<br/>\\[Documentation\\]\\(http\\://docs\\.example\\.com\\)"]
+    </div>
+                    <div id="test9-after-result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="final-results" style="margin: 40px 0;"></div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: { htmlLabels: true }
+        });
+
+        let testResults = [];
+        let totalTests = 18; // 9 tests × 2 (before/after)
+        let testsCompleted = 0;
+
+        async function testMermaidElement(testId, elementId, shouldFail = false) {
+            const resultDiv = document.getElementById(`${testId}-result`);
+            const element = document.getElementById(elementId);
+            
+            if (!element) {
+                resultDiv.innerHTML = '<div class="error">❌ Element not found</div>';
+                testResults.push(`${testId}: ERROR - Element not found`);
+                return false;
+            }
+
+            try {
+                await mermaid.run({ nodes: [element] });
+                const success = !shouldFail;
+                resultDiv.innerHTML = success ? 
+                    '<div class="success">✅ Rendered successfully</div>' : 
+                    '<div class="error">⚠️ Unexpectedly rendered (should have failed)</div>';
+                testResults.push(`${testId}: ${success ? 'PASS' : 'UNEXPECTED SUCCESS'}`);
+                return success;
+            } catch (err) {
+                const success = shouldFail;
+                const message = err.message.substring(0, 100);
+                resultDiv.innerHTML = success ?
+                    `<div class="success">✅ Expected failure: ${message}...</div>` :
+                    `<div class="error">❌ Unexpected failure: ${message}...</div>`;
+                testResults.push(`${testId}: ${success ? 'PASS (Expected failure)' : 'FAIL'} - ${message}`);
+                return success;
+            }
+        }
+
+        async function runAllTests() {
+            document.getElementById('summary').innerHTML = '<div>🔄 Running comprehensive escaping tests...</div>';
+            
+            const tests = [
+                'test1-before', 'test1-after',
+                'test2-before', 'test2-after', 
+                'test3-before', 'test3-after',
+                'test4-before', 'test4-after',
+                'test5-before', 'test5-after',
+                'test6-before', 'test6-after',
+                'test7-before', 'test7-after',
+                'test8-before', 'test8-after',
+                'test9-before', 'test9-after'
+            ];
+
+            let passCount = 0;
+            
+            for (let i = 0; i < tests.length; i++) {
+                const testId = tests[i];
+                const shouldFail = testId.includes('-before');
+                const success = await testMermaidElement(testId, testId, shouldFail);
+                if (success) passCount++;
+                testsCompleted++;
+                
+                // Update progress
+                document.getElementById('summary').innerHTML = 
+                    `<div>🔄 Progress: ${testsCompleted}/${totalTests} tests completed (${passCount} passed)</div>`;
+                
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+
+            // Final results
+            const successRate = (passCount / totalTests * 100).toFixed(1);
+            const resultColor = successRate > 80 ? '#d4edda' : successRate > 50 ? '#fff3cd' : '#f8d7da';
+            
+            document.getElementById('summary').innerHTML = `
+                <div style="background: ${resultColor}; padding: 15px; border: 1px solid #ccc;">
+                    <h3>📊 Final Test Results</h3>
+                    <p><strong>${passCount}/${totalTests} tests passed (${successRate}%)</strong></p>
+                    <p>✅ Before tests (should fail): ${testResults.filter(r => r.includes('-before') && r.includes('PASS')).length}/9</p>
+                    <p>✅ After tests (should pass): ${testResults.filter(r => r.includes('-after') && r.includes('PASS')).length}/9</p>
+                </div>
+            `;
+
+            document.getElementById('final-results').innerHTML = `
+                <div style="background: #f8f9fa; padding: 20px; border: 1px solid #dee2e6;">
+                    <h3>📋 Detailed Results:</h3>
+                    <pre style="font-size: 12px; line-height: 1.4;">${testResults.join('\n')}</pre>
+                </div>
+            `;
+        }
+
+        // Start tests after page loads
+        setTimeout(runAllTests, 1000);
+    </script>
+</body>
+</html>

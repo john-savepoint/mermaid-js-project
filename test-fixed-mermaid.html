@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fixed Mermaid Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .error { color: red; background: #fee; padding: 10px; margin: 10px 0; border: 1px solid #fcc; }
+        pre { background: #f5f5f5; padding: 15px; overflow-x: auto; }
+        .mermaid { border: 1px solid #ddd; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>Fixed Mermaid Test</h1>
+    <div id="content"></div>
+    <div id="errors"></div>
+    <script>
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: { htmlLabels: true }
+        });
+
+        // Test the fixed mermaid diagram
+        const testMermaid = `
+\`\`\`mermaid
+graph TB
+    subgraph "Host System"
+        BROWSER["🌐 Web Browser<br/>http\\://mysite\\.sp\\.local"]
+        HOSTS["📋 /etc/hosts<br/>127\\.0\\.0\\.1 mysite\\.sp\\.local"]
+    end
+    
+    subgraph "SP Manager Environment"
+        subgraph "SP Manager Core"
+            CLI["⚙️ SP Manager CLI"]
+            CONFIG["📝 Configuration<br/>~/.savepoint/projects.json<br/>WordPress\\: port 3200<br/>MySQL\\: port 3306<br/>phpMyAdmin\\: port 8081"]
+            PROXY["🔄 Caddy Reverse Proxy<br/>Port 80"]
+        end
+        
+        subgraph "WordPress Stack"
+            WEB["🌍 Web Server<br/>Apache/Nginx<br/>Port 3200"]
+            PHP["🐘 PHP-FPM<br/>Process Manager"]
+            DB["🗄️ MySQL Database<br/>Port 3306"]
+            ADMIN["🔧 phpMyAdmin<br/>Port 8081"]
+        end
+        
+        subgraph "WordPress Files"
+            ROOT["📁 WordPress Root<br/>/var/www/html"]
+            WPCONFIG["⚙️ wp-config\\.php"]
+            THEMES["🎨 wp-content/themes/"]
+            PLUGINS["🔌 wp-content/plugins/"]
+            UPLOADS["📸 wp-content/uploads/"]
+        end
+    end
+    
+    BROWSER --> HOSTS
+    HOSTS --> PROXY
+    CLI --> CONFIG
+    CLI --> PROXY
+    CLI --> WEB
+    CLI --> DB
+    CLI --> ADMIN
+    PROXY --> WEB
+    PROXY --> ADMIN
+    WEB --> PHP
+    PHP --> ROOT
+    WEB --> DB
+    ROOT --> WPCONFIG
+    ROOT --> THEMES
+    ROOT --> PLUGINS
+    ROOT --> UPLOADS
+    WPCONFIG -.-> DB
+    
+    classDef spManager fill:#e1f5fe
+    classDef wordpress fill:#fff3e0
+    classDef system fill:#f3e5f5
+    
+    class CLI,CONFIG,PROXY spManager
+    class WEB,PHP,DB,ADMIN,ROOT,WPCONFIG,THEMES,PLUGINS,UPLOADS wordpress
+    class BROWSER,HOSTS system
+\`\`\`
+        `;
+
+        try {
+            const html = marked.parse(testMermaid);
+            document.getElementById('content').innerHTML = html;
+            
+            // Try to render mermaid
+            mermaid.run().then(() => {
+                document.getElementById('errors').innerHTML = '<div style="color: green; background: #efe; padding: 10px; margin: 10px 0; border: 1px solid #cfc;">✅ Mermaid rendered successfully!</div>';
+            }).catch(err => {
+                document.getElementById('errors').innerHTML = `<div class="error">Mermaid Error: ${err.message}</div>`;
+            });
+        } catch (err) {
+            document.getElementById('errors').innerHTML = `<div class="error">Marked Error: ${err.message}</div>`;
+        }
+    </script>
+</body>
+</html>

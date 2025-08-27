@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Markdown Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .error { color: red; background: #fee; padding: 10px; margin: 10px 0; border: 1px solid #fcc; }
+        pre { background: #f5f5f5; padding: 15px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Markdown Rendering Test</h1>
+    <div id="content"></div>
+    <div id="errors"></div>
+    <script>
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            securityLevel: 'loose',
+            er: { entityPadding: 20 },
+            flowchart: { htmlLabels: true }
+        });
+
+        // Test just the problematic mermaid diagram
+        const testMermaid = `
+\`\`\`mermaid
+graph TB
+    subgraph "Host System"
+        BROWSER["🌐 Web Browser<br/>http://mysite.sp.local"]
+        HOSTS["📋 /etc/hosts<br/>127.0.0.1 mysite.sp.local"]
+    end
+\`\`\`
+        `;
+
+        try {
+            const html = marked.parse(testMermaid);
+            document.getElementById('content').innerHTML = html;
+            
+            // Try to render mermaid
+            mermaid.run().catch(err => {
+                document.getElementById('errors').innerHTML = `<div class="error">Mermaid Error: ${err.message}</div>`;
+            });
+        } catch (err) {
+            document.getElementById('errors').innerHTML = `<div class="error">Marked Error: ${err.message}</div>`;
+        }
+    </script>
+</body>
+</html>

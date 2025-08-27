@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mermaid Markdown Conflicts Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body { font-family: Arial; padding: 20px; max-width: 1400px; margin: 0 auto; }
+        .error { color: red; background: #fee; padding: 10px; margin: 10px 0; border: 1px solid #fcc; }
+        .success { color: green; background: #efe; padding: 10px; margin: 10px 0; border: 1px solid #cfc; }
+        pre { background: #f5f5f5; padding: 15px; overflow-x: auto; }
+        .mermaid { border: 2px solid #ddd; margin: 20px 0; padding: 10px; }
+        .conflict-list { background: #fff3cd; padding: 15px; border: 1px solid #ffeaa7; margin: 20px 0; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Mermaid Markdown Conflicts Test</h1>
+    <div class="conflict-list">
+        <h3>Expected Conflicts:</h3>
+        <ul>
+            <li>URLs interpreted as links</li>
+            <li>Email addresses causing conflicts</li>
+            <li>Bullet points (- * +) interpreted as lists</li>
+            <li>Numbered lists (1. 2. 3.) interpreted as ordered lists</li>
+            <li>Bold (**text**) and italic (*text*) formatting</li>
+            <li>Headers (# ## ###) interpreted as headers</li>
+            <li>Code blocks (```) creating nested conflicts</li>
+            <li>Table pipes (|) creating table syntax</li>
+            <li>Links [text](url) and &lt;url&gt;</li>
+            <li>Blockquotes (&gt;) characters</li>
+            <li>HTML/XML angle brackets</li>
+            <li>Special symbols and punctuation</li>
+        </ul>
+    </div>
+    
+    <div id="content"></div>
+    <div id="errors"></div>
+    
+    <script>
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: { htmlLabels: true, curve: 'basis' },
+            maxTextSize: 90000
+        });
+
+        // Load the markdown file content
+        fetch('/Users/johnzealand-doyle/Projects/Save Point Pty Ltd/SP-Manager/docs/MERMAID_MARKDOWN_CONFLICT_TEST.md')
+            .then(response => response.text())
+            .then(markdownText => {
+                try {
+                    const html = marked.parse(markdownText);
+                    document.getElementById('content').innerHTML = html;
+                    
+                    // Try to render mermaid
+                    mermaid.run().then(() => {
+                        document.getElementById('errors').innerHTML = '<div class="success">✅ Somehow all conflicts were handled successfully!</div>';
+                    }).catch(err => {
+                        document.getElementById('errors').innerHTML = `
+                            <div class="error">
+                                <h3>❌ Mermaid Rendering Errors (Expected):</h3>
+                                <strong>Error:</strong> ${err.message}<br/>
+                                <strong>Stack:</strong> ${err.stack ? err.stack.substring(0, 500) + '...' : 'No stack trace'}
+                            </div>
+                        `;
+                    });
+                } catch (err) {
+                    document.getElementById('errors').innerHTML = `
+                        <div class="error">
+                            <h3>❌ Markdown Parsing Error:</h3>
+                            <strong>Error:</strong> ${err.message}<br/>
+                            <strong>Stack:</strong> ${err.stack ? err.stack.substring(0, 500) + '...' : 'No stack trace'}
+                        </div>
+                    `;
+                }
+            })
+            .catch(err => {
+                // If file fetch fails, use inline content
+                const testContent = `
+# Mermaid Markdown Conflict Test
+
+\`\`\`mermaid
+graph TB
+    HTTP["🌐 HTTP Service<br/>https://example.com/api/v1<br/>http://localhost:3000"]
+    EMAIL["📧 Email Service<br/>admin@example.com<br/>user@domain.com"]
+    BULLETS["📝 Bullet Lists<br/>- First item<br/>* Second item<br/>+ Third item"]
+    FORMAT["📐 Text Formatting<br/>**Bold text here**<br/>*Italic text here*<br/>~~Strikethrough text~~"]
+    HEADERS["📋 Header Styles<br/># Main Header<br/>## Sub Header<br/>### Sub-sub Header"]
+    LINKS["🔗 Link Formats<br/>[Click here](https://example.com)<br/>Auto-link: https://auto.link.com"]
+    
+    HTTP --> EMAIL
+    EMAIL --> BULLETS
+    BULLETS --> FORMAT
+    FORMAT --> HEADERS
+    HEADERS --> LINKS
+\`\`\`
+                `;
+                
+                try {
+                    const html = marked.parse(testContent);
+                    document.getElementById('content').innerHTML = html;
+                    
+                    mermaid.run().then(() => {
+                        document.getElementById('errors').innerHTML = '<div class="success">✅ Basic conflicts handled successfully!</div>';
+                    }).catch(err => {
+                        document.getElementById('errors').innerHTML = `<div class="error">❌ Mermaid Error: ${err.message}</div>`;
+                    });
+                } catch (err) {
+                    document.getElementById('errors').innerHTML = `<div class="error">❌ Critical Error: ${err.message}</div>`;
+                }
+            });
+    </script>
+</body>
+</html>
